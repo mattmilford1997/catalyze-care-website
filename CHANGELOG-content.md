@@ -2,6 +2,15 @@
 
 Dated log of content edits on catalyzegrowth.co. Each entry lists the date, files or URLs, what changed, and why.
 
+## 2026-11-30 (bug fix: mobile demo form clear of the cookie notice)
+
+Not a content batch. No copy, title, meta, H1, URL, nav, footer, price, form field, or fax changes. Consent logic, the cookie notice and its choices, GA4 and Clarity gating, and reCAPTCHA are unchanged.
+
+- `css/site.css`: `#contact` gets `scroll-margin-top: 76px` so a jump to the form section lands below the fixed 64px nav instead of under it (works without JS too).
+- `js/site.js`: on a click to `#contact` (or `/#contact` while on the homepage), and once after load when a visitor arrives on `/#contact` from another page, the page scrolls so the demo form and its submit button sit between the nav and the cookie notice. If the whole section fits, it lands at the heading as before. If not (390px wide with the notice showing), it scrolls just far enough for the submit button to clear the notice, never past the top of the form. Modifier clicks, reduced motion, and the URL hash are respected.
+- Why: at 390 x 844 with the cookie notice showing, the submit button sat under the notice (and the section heading under the nav) after tapping Book a Demo, until the visitor scrolled. Chief of Staff flagged it as a conversion bug on Nov 30.
+- Not in this change: lazy loading reCAPTCHA api.js on form focus. Netlify's built in reCAPTCHA injects a synchronous api.js at deploy time; lazy loading needs a custom reCAPTCHA v2 key and the `SITE_RECAPTCHA_KEY` / `SITE_RECAPTCHA_SECRET` Netlify environment variables, which are account changes held for Matt.
+
 ## 2026-11-23 (bug fix: restore homepage form reCAPTCHA)
 
 Not a content batch. No copy, title, meta, H1, URL, nav, footer, price, or fax changes.

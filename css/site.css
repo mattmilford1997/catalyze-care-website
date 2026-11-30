@@ -461,6 +461,11 @@
   transform-origin: 0 0;
 }
 
+/* The nav is fixed (64px). Land #contact below it, not under it. */
+#contact {
+  scroll-margin-top: 76px;
+}
+
 @media (max-width: 1024px) {
   .cta-inner {
     grid-template-columns: 1fr;
