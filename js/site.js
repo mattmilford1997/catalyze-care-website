@@ -173,8 +173,65 @@
     });
   }
 
+  /* Jumps to #contact: keep the demo form and its submit button clear of the
+     fixed nav and of the fixed cookie notice (when it is showing). Layout only:
+     the form, reCAPTCHA, consent and analytics are untouched. Without JS,
+     #contact still lands below the nav through scroll-margin-top in site.css. */
+  var CONTACT_GAP = 12;
+
+  function contactTargetY() {
+    var section = document.getElementById('contact');
+    var form = section && section.querySelector('form');
+    if (!form) return null;
+    var submit = form.querySelector('button[type="submit"], input[type="submit"]');
+    var nav = document.querySelector('.nav');
+    var bar = document.getElementById('cookie-consent');
+    var navH = nav ? nav.getBoundingClientRect().height : 0;
+    var barH = bar ? bar.getBoundingClientRect().height : 0;
+    var y = window.pageYOffset;
+    var top = section.getBoundingClientRect().top + y - navH - CONTACT_GAP;
+    if (!submit) return Math.max(0, top);
+    var visibleBottom = window.innerHeight - barH - CONTACT_GAP;
+    var submitBottom = submit.getBoundingClientRect().bottom + y;
+    var formTop = form.getBoundingClientRect().top + y - navH - CONTACT_GAP;
+    /* Section fits between the nav and the notice: show it from the heading.
+       Otherwise scroll just enough that the submit button clears the notice,
+       but never past the top of the form. */
+    var need = submitBottom - visibleBottom;
+    var target = need > top ? Math.min(need, formTop) : top;
+    return Math.max(0, Math.round(target));
+  }
+
+  function initContactJump() {
+    if (!document.getElementById('contact')) return;
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest ? e.target.closest('a[href="#contact"], a[href="/#contact"]') : null;
+      if (!a) return;
+      if (a.getAttribute('href') === '/#contact' && window.location.pathname !== '/' && window.location.pathname !== '/index.html') return;
+      var y = contactTargetY();
+      if (y === null) return;
+      e.preventDefault();
+      if (window.location.hash !== '#contact' && window.history && window.history.pushState) {
+        window.history.pushState(null, '', '#contact');
+      }
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    /* Arriving from another page on /#contact: the notice and reCAPTCHA are in
+       place once the page has loaded, so settle the landing spot once. */
+    window.addEventListener('load', function () {
+      if (window.location.hash !== '#contact') return;
+      window.setTimeout(function () {
+        var y = contactTargetY();
+        if (y !== null && Math.abs(window.pageYOffset - y) > 4) window.scrollTo({ top: y, behavior: 'auto' });
+      }, 60);
+    });
+  }
+
   function start() {
     initNav();
+    initContactJump();
     captureAttr();
     fillAttrForms();
     initLeadEvents();
