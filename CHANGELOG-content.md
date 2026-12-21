@@ -2,6 +2,34 @@
 
 Dated log of content edits on catalyzegrowth.co. Each entry lists the date, files or URLs, what changed, and why.
 
+## 2026-12-21 (biweekly reviewed batch: contextual blog-to-service-page links only)
+
+Change type: one kind only. Added 11 contextual in-body links across 10 existing blog posts by wrapping words that were already in each sentence with a link to a service page. No words were added, removed, or reworded. No title, meta description, H1, URL, nav, footer, form, schema, price, or figure change. JSON-LD was not touched. Existing links to /paid-ads were left as they are. No new URLs, no redirects, no noindex. Approved by Chief of Staff as a plan on Dec 21, 2026. Merge is held until after the Dec 28-29 clean post-core-update GSC read.
+
+Links added (file, URL, anchor, target):
+
+| File | URL | Anchor | Target |
+|---|---|---|---|
+| blog/questions-to-ask-a-healthcare-digital-marketing-agency.html | /blog/questions-to-ask-a-healthcare-digital-marketing-agency | referral marketing | /referral |
+| blog/patient-acquisition-cost-benchmarks.html | /blog/patient-acquisition-cost-benchmarks | Referral marketing | /referral |
+| blog/healthcare-marketing-rfp-rfi-questions.html | /blog/healthcare-marketing-rfp-rfi-questions | Referral marketing | /referral |
+| blog/questions-before-signing-healthcare-marketing-contract.html | /blog/questions-before-signing-healthcare-marketing-contract | referral marketing | /referral |
+| blog/agency-vs-in-house-healthcare-marketing.html | /blog/agency-vs-in-house-healthcare-marketing | referral marketing | /referral |
+| blog/healthcare-marketing-agency-fee-transparency-checklist.html | /blog/healthcare-marketing-agency-fee-transparency-checklist | Referral marketing | /referral |
+| blog/how-to-read-healthcare-marketing-agency-proposal.html | /blog/how-to-read-healthcare-marketing-agency-proposal | healthcare marketing agency | /healthcare-marketing-agency |
+| blog/physician-referral-marketing-agency.html | /blog/physician-referral-marketing-agency | healthcare marketing agency | /healthcare-marketing-agency |
+| blog/hipaa-marketing-pixels-tracking.html | /blog/hipaa-marketing-pixels-tracking | paid ads | /paid-ads-for-healthcare-practices |
+| blog/2027-healthcare-marketing-plan-template.html | /blog/2027-healthcare-marketing-plan-template | paid ads | /paid-ads-for-healthcare-practices |
+| blog/healthcare-marketing-agency-fee-transparency-checklist.html | /blog/healthcare-marketing-agency-fee-transparency-checklist | Paid ads | /paid-ads-for-healthcare-practices |
+
+By target: /referral 6, /healthcare-marketing-agency 2, /paid-ads-for-healthcare-practices 3.
+
+Control posts left untouched (10): /blog/healthcare-marketing-agency-rfp-scorecard, /blog/healthcare-marketing-agency-onboarding-first-30-days, /blog/how-to-brief-a-healthcare-marketing-agency, /blog/when-not-to-hire-healthcare-marketing-agency, /blog/switching-healthcare-marketing-agencies-account-ownership, /blog/healthcare-marketing-quarterly-okr-practices, /blog/healthcare-marketing-budget-planning-mid-size-provider-groups, /blog/evaluate-referral-marketing-vendors, /blog/call-tracking-vs-ehr-practice-management-attribution, /blog/hipaa-google-ads-conversion-tracking. Also held out of both groups: /blog/healthcare-digital-marketing-explained and /blog/what-is-healthcare-referral-marketing, the two highest-impression blog posts.
+
+Why: the Dec 14 Chief of Staff ruling set this cycle's batch as contextual blog-to-service-page links, one kind of change, with similar posts kept as a control. An in-body audit of the 82 blog posts on main d751436 found in-body links to /referral on 27 posts, to /healthcare-marketing-agency on 21, and to /paid-ads-for-healthcare-practices on 30. Each added link sits on the service name inside a sentence that already names that service and its published fee. Plan: /workspace/catalyze-seo/batch-2026-12-21/link-plan.md (local).
+
+Playbook tactics applied (/workspace/seo-geo/ranking-playbook.md, updated Dec 20, 2026): internal links from indexed pages as a discovery path; links are plain <a href> in static HTML; one page per intent, with /referral kept as the referral target and no new URL; prices and minimum terms kept in place; one change at a time with a control group, judged over 2-4 weeks; dated change log; IndexNow after merge. Core update rules: no reactive rewrites, retitles, pruning, redirects, or noindex. The December 2026 core update completed Dec 18; the clean post-update read is Dec 19-25, around Dec 28-29.
+
 ## 2026-11-30 (bug fix: mobile demo form clear of the cookie notice)
 
 Not a content batch. No copy, title, meta, H1, URL, nav, footer, price, form field, or fax changes. Consent logic, the cookie notice and its choices, GA4 and Clarity gating, and reCAPTCHA are unchanged.
